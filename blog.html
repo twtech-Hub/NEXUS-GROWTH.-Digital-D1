@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Insights | Digital Marketing Trends in BD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            indigo: '#4f46e5',
+                            violet: '#8b5cf6',
+                            dark: '#0f172a',
+                            slate: '#64748b',
+                            frost: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Sora"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
+        .filter-pill.active { background-color: #0f172a; color: white; border-color: #0f172a; }
+        .article-card:hover h3 { color: #4f46e5; }
+        .ticker-wrap { overflow: hidden; background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 10px 0; }
+        .ticker-move { display: inline-block; white-space: nowrap; animation: ticker 30s linear infinite; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    </style>
+</head>
+<body class="bg-white text-nexus-dark font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 py-6 px-6 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-nexus-indigo rounded-xl flex items-center justify-center text-white shadow-lg group-hover:rotate-12 transition">
+                    <i class="fa-solid fa-chart-line text-xl"></i>
+                </div>
+                <span class="font-head text-2xl font-extrabold tracking-tight">NEXUS<span class="text-nexus-indigo">GROWTH.</span></span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-10 text-sm font-semibold text-nexus-slate">
+                <li><a href="index.html" class="hover:text-nexus-indigo transition">Home</a></li>
+                <li><a href="services.html" class="hover:text-nexus-indigo transition">Services</a></li>
+                <li><a href="portfolio.html" class="hover:text-nexus-indigo transition">Work</a></li>
+                <li><a href="about.html" class="hover:text-nexus-indigo transition">Company</a></li>
+                <li><a href="packages.html" class="hover:text-nexus-indigo transition">Pricing</a></li>
+                <li><a href="blog.html" class="text-nexus-indigo border-b-2 border-nexus-indigo pb-1">Insights</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="bg-nexus-dark text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-nexus-indigo transition shadow-xl">Free Audit</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-44 pb-12 px-6 bg-nexus-frost border-b border-slate-100 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10 reveal active">
+            <span class="text-nexus-indigo text-[10px] font-bold uppercase tracking-[0.4em] mb-6 block">The Nexus Journal</span>
+            <h1 class="font-head text-5xl md:text-7xl font-extrabold mb-8 text-nexus-dark">
+                Decode the <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-nexus-indigo to-nexus-violet">Digital Shift.</span>
+            </h1>
+            <p class="text-nexus-slate text-lg max-w-2xl mx-auto leading-relaxed">
+                Expert analysis on SEO updates, social algorithms, and e-commerce trends specific to the Bangladeshi market.
+            </p>
+        </div>
+    </header>
+
+    <div class="ticker-wrap">
+        <div class="ticker-move">
+            <span class="px-8 text-xs font-bold uppercase tracking-widest text-nexus-slate">🔥 Trending: <span class="text-nexus-indigo">TikTok Ads in BD</span></span>
+            <span class="px-8 text-xs font-bold uppercase tracking-widest text-nexus-slate">🚀 New: <span class="text-nexus-indigo">Shopify vs WooCommerce 2026</span></span>
+            <span class="px-8 text-xs font-bold uppercase tracking-widest text-nexus-slate">📈 Data: <span class="text-nexus-indigo">Mobile Traffic hits 85%</span></span>
+            <span class="px-8 text-xs font-bold uppercase tracking-widest text-nexus-slate">💡 Tip: <span class="text-nexus-indigo">SEO for Bangla Voice Search</span></span>
+            <span class="px-8 text-xs font-bold uppercase tracking-widest text-nexus-slate">🔥 Trending: <span class="text-nexus-indigo">TikTok Ads in BD</span></span>
+            <span class="px-8 text-xs font-bold uppercase tracking-widest text-nexus-slate">🚀 New: <span class="text-nexus-indigo">Shopify vs WooCommerce 2026</span></span>
+        </div>
+    </div>
+
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="group relative rounded-[50px] overflow-hidden shadow-2xl reveal cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200" class="w-full h-[550px] object-cover group-hover:scale-105 transition duration-[1.5s]">
+                <div class="absolute inset-0 bg-gradient-to-t from-nexus-dark/90 via-nexus-dark/30 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 w-full p-12 md:p-16 text-white">
+                    <span class="bg-nexus-violet px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-4 inline-block">Strategy Report</span>
+                    <h2 class="font-head text-3xl md:text-5xl font-extrabold mb-6 leading-tight">The Death of Organic Reach: <br> Why Bangladeshi Brands Must Pivot to Paid.</h2>
+                    <div class="flex items-center gap-6 text-sm font-semibold opacity-80">
+                        <span><i class="fa-regular fa-clock mr-2"></i> 8 Min Read</span>
+                        <span><i class="fa-regular fa-calendar mr-2"></i> Jan 28, 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sticky top-24 z-30 py-6 bg-white/95 backdrop-blur-md border-b border-slate-100 px-6">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-4">
+            <button onclick="filterBlog('all')" id="btn-all" class="filter-pill active px-6 py-2 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-widest transition">All Stories</button>
+            <button onclick="filterBlog('seo')" id="btn-seo" class="filter-pill px-6 py-2 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-widest transition text-nexus-slate">SEO & Traffic</button>
+            <button onclick="filterBlog('social')" id="btn-social" class="filter-pill px-6 py-2 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-widest transition text-nexus-slate">Social Media</button>
+            <button onclick="filterBlog('tech')" id="btn-tech" class="filter-pill px-6 py-2 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-widest transition text-nexus-slate">Tech & Dev</button>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-frost">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8" id="blogGrid">
+            
+            <article class="article-card social bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl transition group reveal">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">Social</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-xl font-bold mb-3 transition">Cracking the TikTok Algorithm in BD</h3>
+                    <p class="text-nexus-slate text-sm leading-relaxed mb-6">Why short-form video is dominating the Dhaka market and how brands can leverage it without being 'cringe'.</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-nexus-indigo border-b border-nexus-indigo pb-1">Read Article</a>
+                </div>
+            </article>
+
+            <article class="article-card seo bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl transition group reveal">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1571786256017-aee7a0c009b6?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">SEO</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-xl font-bold mb-3 transition">Voice Search Optimization for 'Banglish'</h3>
+                    <p class="text-nexus-slate text-sm leading-relaxed mb-6">50% of searches in Bangladesh are voice-based. Are you ranking for mixed-language queries?</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-nexus-indigo border-b border-nexus-indigo pb-1">Read Article</a>
+                </div>
+            </article>
+
+            <article class="article-card tech bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl transition group reveal">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">Tech</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-xl font-bold mb-3 transition">Integrating bKash Payment API</h3>
+                    <p class="text-nexus-slate text-sm leading-relaxed mb-6">A developer's guide to seamless checkout experiences. Reducing drop-offs at the payment stage.</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-nexus-indigo border-b border-nexus-indigo pb-1">Read Article</a>
+                </div>
+            </article>
+
+            <article class="article-card seo bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl transition group reveal">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">SEO</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-xl font-bold mb-3 transition">Local SEO for Dhanmondi Restaurants</h3>
+                    <p class="text-nexus-slate text-sm leading-relaxed mb-6">How to use Google Maps and Reviews to drive foot traffic to your physical outlet.</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-nexus-indigo border-b border-nexus-indigo pb-1">Read Article</a>
+                </div>
+            </article>
+
+            <article class="article-card social bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl transition group reveal">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1611162618071-b39a2ec055fb?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">Social</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-xl font-bold mb-3 transition">The Rise of F-Commerce</h3>
+                    <p class="text-nexus-slate text-sm leading-relaxed mb-6">Is a website necessary if you sell on Facebook? We analyze the pros and cons for 2026.</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-nexus-indigo border-b border-nexus-indigo pb-1">Read Article</a>
+                </div>
+            </article>
+
+            <article class="article-card tech bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl transition group reveal">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">Tech</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-xl font-bold mb-3 transition">Cybersecurity for BD Startups</h3>
+                    <p class="text-nexus-slate text-sm leading-relaxed mb-6">Protecting your customer data and preventing site hacks in an evolving threat landscape.</p>
+                    <a href="#" class="text-xs font-bold uppercase tracking-widest text-nexus-indigo border-b border-nexus-indigo pb-1">Read Article</a>
+                </div>
+            </article>
+
+        </div>
+        
+        <div class="text-center mt-16">
+            <button class="px-10 py-4 border border-slate-300 rounded-full text-nexus-dark font-bold text-xs uppercase tracking-widest hover:bg-nexus-dark hover:text-white transition">Load Older Posts</button>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark text-white">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <i class="fa-regular fa-paper-plane text-5xl text-nexus-indigo mb-8"></i>
+            <h2 class="font-head text-4xl font-extrabold mb-6">Growth Hacks in Your Inbox.</h2>
+            <p class="text-white/60 mb-10 max-w-xl mx-auto">Join 15,000+ Bangladeshi marketers receiving our weekly "Nexus Digest." No spam, just actionable tactics.</p>
+            <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+                <input type="email" placeholder="Enter your work email" class="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/20 text-white outline-none focus:border-nexus-indigo transition">
+                <button class="px-8 py-4 bg-nexus-indigo rounded-full font-bold text-sm uppercase tracking-widest hover:bg-nexus-violet transition shadow-lg">Subscribe</button>
+            </form>
+            <p class="text-xs text-white/30 mt-6">We respect your privacy. Unsubscribe at any time.</p>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="font-head text-4xl font-extrabold text-nexus-dark mb-2">Nexus Talks 🎙️</h2>
+                    <p class="text-nexus-slate">Candid conversations with BD Founders.</p>
+                </div>
+                <a href="#" class="text-nexus-indigo font-bold text-sm hover:underline">View All Episodes -></a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="group cursor-pointer reveal">
+                    <div class="aspect-video bg-nexus-frost rounded-[30px] overflow-hidden relative shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center group-hover:bg-nexus-indigo transition">
+                                <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-nexus-violet font-bold text-xs uppercase tracking-widest">Ep. 42</span>
+                        <h4 class="font-head text-2xl font-bold mt-2 group-hover:text-nexus-indigo transition">Scaling to 10k Orders/Month</h4>
+                        <p class="text-nexus-slate text-sm mt-2">Feat. CEO of Styline.</p>
+                    </div>
+                </div>
+                <div class="group cursor-pointer reveal">
+                    <div class="aspect-video bg-nexus-frost rounded-[30px] overflow-hidden relative shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1573496130452-bfa846206127?q=80&w=800" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-700">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 bg-white/20 backdrop-blur rounded-full flex items-center justify-center group-hover:bg-nexus-indigo transition">
+                                <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <span class="text-nexus-violet font-bold text-xs uppercase tracking-widest">Ep. 41</span>
+                        <h4 class="font-head text-2xl font-bold mt-2 group-hover:text-nexus-indigo transition">Bootstrap vs VC Funding in BD</h4>
+                        <p class="text-nexus-slate text-sm mt-2">Feat. Founder of Pathao.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-frost border-y border-slate-100">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="font-head text-3xl font-extrabold mb-16 text-nexus-dark">Our Contributors</h2>
+            <div class="flex flex-wrap justify-center gap-12">
+                <div class="text-center group cursor-pointer">
+                    <div class="w-24 h-24 rounded-full bg-white p-1 mx-auto mb-4 shadow-lg group-hover:scale-110 transition">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <h5 class="font-bold">Tanvir A.</h5>
+                    <p class="text-xs text-nexus-slate uppercase tracking-widest">Strategy</p>
+                </div>
+                <div class="text-center group cursor-pointer">
+                    <div class="w-24 h-24 rounded-full bg-white p-1 mx-auto mb-4 shadow-lg group-hover:scale-110 transition">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <h5 class="font-bold">Sarah K.</h5>
+                    <p class="text-xs text-nexus-slate uppercase tracking-widest">Content</p>
+                </div>
+                <div class="text-center group cursor-pointer">
+                    <div class="w-24 h-24 rounded-full bg-white p-1 mx-auto mb-4 shadow-lg group-hover:scale-110 transition">
+                        <img src="https://randomuser.me/api/portraits/men/86.jpg" class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <h5 class="font-bold">Rahim U.</h5>
+                    <p class="text-xs text-nexus-slate uppercase tracking-widest">Tech</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-xs font-bold text-nexus-slate uppercase tracking-[0.3em] mb-8">Popular Topics</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="px-4 py-2 bg-nexus-frost rounded-lg text-xs font-bold text-nexus-slate hover:bg-nexus-indigo hover:text-white transition cursor-pointer">#DigitalMarketingBD</span>
+                <span class="px-4 py-2 bg-nexus-frost rounded-lg text-xs font-bold text-nexus-slate hover:bg-nexus-indigo hover:text-white transition cursor-pointer">#SEO2026</span>
+                <span class="px-4 py-2 bg-nexus-frost rounded-lg text-xs font-bold text-nexus-slate hover:bg-nexus-indigo hover:text-white transition cursor-pointer">#FCommerce</span>
+                <span class="px-4 py-2 bg-nexus-frost rounded-lg text-xs font-bold text-nexus-slate hover:bg-nexus-indigo hover:text-white transition cursor-pointer">#StartupDhaka</span>
+                <span class="px-4 py-2 bg-nexus-frost rounded-lg text-xs font-bold text-nexus-slate hover:bg-nexus-indigo hover:text-white transition cursor-pointer">#WebDev</span>
+                <span class="px-4 py-2 bg-nexus-frost rounded-lg text-xs font-bold text-nexus-slate hover:bg-nexus-indigo hover:text-white transition cursor-pointer">#ROI</span>
+                <span class="px-4 py-2 bg-nexus-frost rounded-lg text-xs font-bold text-nexus-slate hover:bg-nexus-indigo hover:text-white transition cursor-pointer">#ContentStrategy</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto bg-gradient-to-br from-nexus-indigo to-nexus-violet rounded-[60px] p-12 md:p-24 text-center text-white relative overflow-hidden reveal">
+            <div class="relative z-10">
+                <h2 class="font-head text-4xl md:text-6xl font-extrabold mb-8">Turn Insights into <br> Action.</h2>
+                <p class="text-white/60 text-lg mb-12 max-w-xl mx-auto">You've read the theory. Now let our team execute the strategy for your brand.</p>
+                <a href="contact.html" class="inline-block bg-white text-nexus-indigo px-12 py-5 rounded-full font-bold text-sm uppercase tracking-widest hover:scale-105 transition shadow-2xl">Start My Campaign</a>
+            </div>
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/pinstripe-dark.png')] opacity-10"></div>
+        </div>
+    </section>
+
+    <footer class="bg-white pt-32 pb-12 px-6 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-24">
+            <div class="col-span-1 md:col-span-1">
+                <a href="#" class="flex items-center gap-2 mb-8">
+                    <div class="w-8 h-8 bg-nexus-indigo rounded-lg flex items-center justify-center text-white text-xs"><i class="fa-solid fa-chart-line"></i></div>
+                    <span class="font-head text-xl font-bold tracking-tight">NEXUS GROWTH.</span>
+                </a>
+                <p class="text-nexus-slate text-sm leading-relaxed mb-8">The performance-first digital agency based in Dhaka, serving the globe.</p>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest mb-8">Services</h5>
+                <ul class="space-y-4 text-nexus-slate text-sm">
+                    <li><a href="social-media.html">Social Media Marketing</a></li>
+                    <li><a href="seo-performance.html">SEO & Performance</a></li>
+                    <li><a href="services.html">Content Creation</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest mb-8">Company</h5>
+                <ul class="space-y-4 text-nexus-slate text-sm">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="portfolio.html">Success Work</a></li>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest mb-8">Office</h5>
+                <p class="text-nexus-slate text-sm leading-loose">Level 4, Quantum Plaza, <br> Dhanmondi 27, Dhaka 1205.</p>
+                <p class="text-nexus-indigo font-bold mt-4">+880 123 456 7890</p>
+            </div>
+        </div>
+        <div class="text-center text-[10px] uppercase tracking-widest text-nexus-slate opacity-40">
+            © 2026 Nexus Growth Ltd. | Engineered for Performance.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Blog Category Filter
+        function filterBlog(category) {
+            const cards = document.querySelectorAll('.article-card');
+            const btns = document.querySelectorAll('.filter-pill');
+            
+            // Toggle Buttons
+            btns.forEach(btn => {
+                btn.classList.remove('active', 'bg-nexus-dark', 'text-white');
+                btn.classList.add('text-nexus-slate');
+            });
+            document.getElementById('btn-' + category).classList.add('active', 'bg-nexus-dark', 'text-white');
+            document.getElementById('btn-' + category).classList.remove('text-nexus-slate');
+
+            // Toggle Articles
+            cards.forEach(card => {
+                if(category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'block';
+                    setTimeout(() => card.style.opacity = '1', 50);
+                } else {
+                    card.style.opacity = '0';
+                    setTimeout(() => card.style.display = 'none', 300);
+                }
+            });
+        }
+
+        // 2. Scroll Reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Work | Nexus Growth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            indigo: '#4f46e5',
+                            violet: '#8b5cf6',
+                            dark: '#0f172a',
+                            slate: '#64748b',
+                            frost: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Sora"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
+        .filter-btn.active { background-color: #0f172a; color: white; border-color: #0f172a; }
+        .case-card { transition: all 0.4s ease; }
+        .case-card:hover { transform: translateY(-10px); }
+        .growth-bar { transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    </style>
+</head>
+<body class="bg-white text-nexus-dark font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 py-6 px-6 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-nexus-indigo rounded-xl flex items-center justify-center text-white shadow-lg group-hover:rotate-12 transition">
+                    <i class="fa-solid fa-chart-line text-xl"></i>
+                </div>
+                <span class="font-head text-2xl font-extrabold tracking-tight">NEXUS<span class="text-nexus-indigo">GROWTH.</span></span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-10 text-sm font-semibold text-nexus-slate">
+                <li><a href="index.html" class="hover:text-nexus-indigo transition">Home</a></li>
+                <li><a href="services.html" class="hover:text-nexus-indigo transition">Services</a></li>
+                <li><a href="portfolio.html" class="text-nexus-indigo border-b-2 border-nexus-indigo pb-1">Work</a></li>
+                <li><a href="about.html" class="hover:text-nexus-indigo transition">Company</a></li>
+                <li><a href="packages.html" class="hover:text-nexus-indigo transition">Pricing</a></li>
+                <li><a href="blog.html" class="hover:text-nexus-indigo transition">Insights</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="bg-nexus-dark text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-nexus-indigo transition shadow-xl">Free Audit</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-44 pb-20 px-6 bg-nexus-frost border-b border-slate-100 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10 reveal active">
+            <span class="text-nexus-indigo text-[10px] font-bold uppercase tracking-[0.4em] mb-6 block">Proven Track Record</span>
+            <h1 class="font-head text-5xl md:text-7xl font-extrabold mb-8 text-nexus-dark">
+                Results that <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-nexus-indigo to-nexus-violet">Speak Louder.</span>
+            </h1>
+            <p class="text-nexus-slate text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                We don't hide behind vanity metrics like "likes." We deliver revenue, leads, and market share. Explore how we've scaled top Bangladeshi brands.
+            </p>
+        </div>
+    </header>
+
+    <section class="sticky top-24 z-30 py-8 bg-white/90 backdrop-blur-md border-b border-slate-100 px-6">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-4">
+            <button onclick="filterPortfolio('all')" id="btn-all" class="filter-btn active px-6 py-2 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-widest transition">All Projects</button>
+            <button onclick="filterPortfolio('ecom')" id="btn-ecom" class="filter-btn px-6 py-2 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-widest transition text-nexus-slate">E-Commerce</button>
+            <button onclick="filterPortfolio('b2b')" id="btn-b2b" class="filter-btn px-6 py-2 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-widest transition text-nexus-slate">Corporate B2B</button>
+            <button onclick="filterPortfolio('fcom')" id="btn-fcom" class="filter-btn px-6 py-2 rounded-full border border-slate-200 text-xs font-bold uppercase tracking-widest transition text-nexus-slate">F-Commerce</button>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="group relative rounded-[60px] overflow-hidden shadow-2xl reveal">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200" class="w-full h-[600px] object-cover group-hover:scale-105 transition duration-[1.5s]">
+                <div class="absolute inset-0 bg-gradient-to-t from-nexus-dark/90 via-nexus-dark/40 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 w-full p-12 md:p-20 text-white">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                        <div>
+                            <span class="bg-nexus-indigo px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-4 inline-block">Fashion Retail</span>
+                            <h2 class="font-head text-4xl md:text-6xl font-extrabold mb-6">Urban Threads BD</h2>
+                            <p class="text-white/70 max-w-xl text-lg leading-relaxed">How we scaled a local Dhanmondi boutique into a nationwide brand using TikTok Ads and Shopify, generating ৳2.5 Crore in Eid sales.</p>
+                        </div>
+                        <a href="contact.html" class="px-8 py-4 bg-white text-nexus-dark rounded-full font-bold text-sm uppercase tracking-widest hover:bg-nexus-indigo hover:text-white transition">View Strategy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-frost">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolioGrid">
+            
+            <div class="case-card b2b group cursor-pointer bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl border border-slate-100">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">B2B SaaS</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-2xl font-bold mb-2 group-hover:text-nexus-indigo transition">TechGiant Solutions</h3>
+                    <p class="text-nexus-slate text-sm mb-6">Generated 500+ qualified leads via LinkedIn Ads.</p>
+                    <div class="flex gap-4 border-t border-slate-100 pt-6">
+                        <div><p class="font-bold text-lg text-nexus-dark">45%</p><p class="text-[10px] uppercase text-nexus-slate">Lower CPA</p></div>
+                        <div><p class="font-bold text-lg text-nexus-dark">12x</p><p class="text-[10px] uppercase text-nexus-slate">Pipeline ROI</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card ecom group cursor-pointer bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl border border-slate-100">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdd403348?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">E-Commerce</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-2xl font-bold mb-2 group-hover:text-nexus-indigo transition">Glow Cosmetics</h3>
+                    <p class="text-nexus-slate text-sm mb-6">SEO domination for "Organic Skincare BD".</p>
+                    <div class="flex gap-4 border-t border-slate-100 pt-6">
+                        <div><p class="font-bold text-lg text-nexus-dark">#1</p><p class="text-[10px] uppercase text-nexus-slate">Google Rank</p></div>
+                        <div><p class="font-bold text-lg text-nexus-dark">+180%</p><p class="text-[10px] uppercase text-nexus-slate">Traffic</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card fcom group cursor-pointer bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl border border-slate-100">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">F-Commerce</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-2xl font-bold mb-2 group-hover:text-nexus-indigo transition">Sneaker Head BD</h3>
+                    <p class="text-nexus-slate text-sm mb-6">Pohela Boishakh Viral Campaign on Instagram.</p>
+                    <div class="flex gap-4 border-t border-slate-100 pt-6">
+                        <div><p class="font-bold text-lg text-nexus-dark">1.2M</p><p class="text-[10px] uppercase text-nexus-slate">Views</p></div>
+                        <div><p class="font-bold text-lg text-nexus-dark">5k+</p><p class="text-[10px] uppercase text-nexus-slate">Orders</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-card b2b group cursor-pointer bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-xl border border-slate-100">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1554774853-719586f8c277?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute top-6 left-6 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase text-nexus-indigo">Corporate</div>
+                </div>
+                <div class="p-8">
+                    <h3 class="font-head text-2xl font-bold mb-2 group-hover:text-nexus-indigo transition">Prime Insurance</h3>
+                    <p class="text-nexus-slate text-sm mb-6">Website redesign & Conversion Rate Optimization.</p>
+                    <div class="flex gap-4 border-t border-slate-100 pt-6">
+                        <div><p class="font-bold text-lg text-nexus-dark">2.5s</p><p class="text-[10px] uppercase text-nexus-slate">Load Time</p></div>
+                        <div><p class="font-bold text-lg text-nexus-dark">+60%</p><p class="text-[10px] uppercase text-nexus-slate">Signups</p></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="text-center mt-16">
+            <button class="px-10 py-4 border border-slate-200 rounded-full text-nexus-dark font-bold text-xs uppercase tracking-widest hover:bg-nexus-dark hover:text-white transition">Load More Projects</button>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <h2 class="font-head text-4xl font-extrabold mb-6">The "Nexus Effect"</h2>
+                <p class="text-nexus-slate text-lg leading-relaxed mb-10">Numbers don't lie. Here is the average performance uplift our clients experience within the first 90 days of partnership.</p>
+                
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-sm">Monthly Organic Traffic</span>
+                            <span class="font-bold text-sm text-green-600">+320%</span>
+                        </div>
+                        <div class="h-4 bg-nexus-frost rounded-full overflow-hidden flex">
+                            <div class="h-full bg-slate-300 w-[20%] border-r border-white"></div>
+                            <div class="h-full bg-nexus-indigo w-0 growth-bar" data-width="70%"></div>
+                        </div>
+                        <div class="flex justify-between mt-1 text-[10px] text-nexus-slate uppercase font-bold tracking-widest">
+                            <span>Before</span>
+                            <span>After Nexus</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-sm">Cost Per Lead (CPA)</span>
+                            <span class="font-bold text-sm text-green-600">-45%</span>
+                        </div>
+                        <div class="h-4 bg-nexus-frost rounded-full overflow-hidden flex">
+                            <div class="h-full bg-slate-300 w-[80%] border-r border-white"></div>
+                            <div class="h-full bg-nexus-indigo w-0 growth-bar" data-width="40%"></div>
+                        </div>
+                        <div class="flex justify-between mt-1 text-[10px] text-nexus-slate uppercase font-bold tracking-widest">
+                            <span>Before</span>
+                            <span>After Nexus</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-nexus-dark text-white p-12 rounded-[50px] relative overflow-hidden reveal">
+                <div class="relative z-10">
+                    <h3 class="font-head text-3xl font-bold mb-6">Client Spotlight</h3>
+                    <p class="text-white/60 italic mb-8">"We were burning money on Facebook ads with zero ROI. Nexus Growth restructured our funnel, fixed our pixel events, and now we are profitable every single day."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-nexus-indigo flex items-center justify-center font-bold">JD</div>
+                        <div>
+                            <p class="font-bold">Junaid Dipu</p>
+                            <p class="text-xs text-white/50">Founder, Gadget House BD</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute top-0 right-0 w-64 h-64 bg-nexus-indigo/20 rounded-full blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-frost border-y border-slate-100">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-xs font-bold text-nexus-slate uppercase tracking-[0.3em] mb-12">Trusted by 50+ Local Brands</p>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-12 items-center opacity-50 grayscale hover:grayscale-0 transition duration-500">
+                <div class="font-head font-bold text-xl">PATHAO</div>
+                <div class="font-head font-bold text-xl">SHIKHO</div>
+                <div class="font-head font-bold text-xl">CHALDAL</div>
+                <div class="font-head font-bold text-xl">10 MIN SCHOOL</div>
+                <div class="font-head font-bold text-xl">BKASH</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-head text-4xl font-extrabold mb-16 text-nexus-dark">Our Secret Sauce</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 border border-slate-100 rounded-3xl hover:border-nexus-indigo transition group">
+                    <i class="fa-solid fa-database text-3xl text-nexus-slate mb-6 group-hover:text-nexus-indigo transition"></i>
+                    <h5 class="font-bold mb-2">Data First</h5>
+                    <p class="text-sm text-nexus-slate">We don't guess. We use A/B testing and heatmaps.</p>
+                </div>
+                <div class="p-8 border border-slate-100 rounded-3xl hover:border-nexus-indigo transition group">
+                    <i class="fa-solid fa-pen-nib text-3xl text-nexus-slate mb-6 group-hover:text-nexus-indigo transition"></i>
+                    <h5 class="font-bold mb-2">Creative Scale</h5>
+                    <p class="text-sm text-nexus-slate">Producing 50+ ad creatives per month for testing.</p>
+                </div>
+                <div class="p-8 border border-slate-100 rounded-3xl hover:border-nexus-indigo transition group">
+                    <i class="fa-solid fa-repeat text-3xl text-nexus-slate mb-6 group-hover:text-nexus-indigo transition"></i>
+                    <h5 class="font-bold mb-2">Rapid Iteration</h5>
+                    <p class="text-sm text-nexus-slate">Weekly optimization cycles to cut wasted spend.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark text-white">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="font-head text-4xl font-extrabold">Founder Stories</h2>
+        </div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            <div class="aspect-video bg-slate-800 rounded-3xl relative group cursor-pointer overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=400" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition">
+                <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-play text-4xl group-hover:scale-110 transition"></i></div>
+                <div class="absolute bottom-6 left-6 text-left"><p class="font-bold text-sm">Review: Food Panda Campaign</p></div>
+            </div>
+            <div class="aspect-video bg-slate-800 rounded-3xl relative group cursor-pointer overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=400" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition">
+                <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-play text-4xl group-hover:scale-110 transition"></i></div>
+                <div class="absolute bottom-6 left-6 text-left"><p class="font-bold text-sm">Review: Real Estate Lead Gen</p></div>
+            </div>
+            <div class="aspect-video bg-slate-800 rounded-3xl relative group cursor-pointer overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=400" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition">
+                <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-play text-4xl group-hover:scale-110 transition"></i></div>
+                <div class="absolute bottom-6 left-6 text-left"><p class="font-bold text-sm">Review: SaaS Launch</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="font-head text-4xl font-extrabold text-center mb-16">Reporting FAQ</h2>
+            <div class="space-y-4">
+                <details class="group bg-nexus-frost p-8 rounded-3xl border border-slate-100 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold">Do I get a dashboard? <i class="fa-solid fa-plus transition group-open:rotate-45"></i></summary>
+                    <p class="text-sm text-nexus-slate mt-6 leading-relaxed">Yes. All clients get access to a live Google Data Studio dashboard where you can see ad spend, clicks, and conversions in real-time.</p>
+                </details>
+                <details class="group bg-nexus-frost p-8 rounded-3xl border border-slate-100 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold">How often do we meet? <i class="fa-solid fa-plus transition group-open:rotate-45"></i></summary>
+                    <p class="text-sm text-nexus-slate mt-6 leading-relaxed">We have bi-weekly sprint calls to review performance and monthly deep-dive strategy sessions.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-5xl mx-auto bg-nexus-indigo rounded-[50px] p-12 text-center text-white shadow-2xl relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="font-head text-4xl font-extrabold mb-6">Be Our Next Case Study.</h2>
+                <p class="text-white/60 mb-10">We only take on 5 new clients per month to ensure quality. Secure your spot.</p>
+                <a href="contact.html" class="bg-white text-nexus-indigo px-10 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-nexus-dark hover:text-white transition shadow-lg">Start Project</a>
+            </div>
+            <i class="fa-solid fa-rocket absolute -bottom-10 -right-10 text-9xl text-white/10 rotate-45"></i>
+        </div>
+    </section>
+
+    <footer class="bg-white pt-32 pb-12 px-6 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-24">
+            <div class="col-span-1 md:col-span-1">
+                <a href="#" class="flex items-center gap-2 mb-8">
+                    <div class="w-8 h-8 bg-nexus-indigo rounded-lg flex items-center justify-center text-white text-xs"><i class="fa-solid fa-chart-line"></i></div>
+                    <span class="font-head text-xl font-bold tracking-tight">NEXUS GROWTH.</span>
+                </a>
+                <p class="text-nexus-slate text-sm leading-relaxed mb-8">The performance-first digital agency based in Dhaka, serving the globe.</p>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest mb-8">Services</h5>
+                <ul class="space-y-4 text-nexus-slate text-sm">
+                    <li><a href="social-media.html">Social Media Marketing</a></li>
+                    <li><a href="seo-performance.html">SEO & Performance</a></li>
+                    <li><a href="services.html">Content Creation</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest mb-8">Company</h5>
+                <ul class="space-y-4 text-nexus-slate text-sm">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="portfolio.html">Success Work</a></li>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest mb-8">Office</h5>
+                <p class="text-nexus-slate text-sm leading-loose">Level 4, Quantum Plaza, <br> Dhanmondi 27, Dhaka 1205.</p>
+                <p class="text-nexus-indigo font-bold mt-4">+880 123 456 7890</p>
+            </div>
+        </div>
+        <div class="text-center text-[10px] uppercase tracking-widest text-nexus-slate opacity-40">
+            © 2026 Nexus Growth Ltd. | Engineered for Performance.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Portfolio Filter
+        function filterPortfolio(cat) {
+            // UI Toggle
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-nexus-dark', 'text-white');
+                btn.classList.add('text-nexus-slate');
+            });
+            document.getElementById('btn-' + cat).classList.add('active');
+            document.getElementById('btn-' + cat).classList.remove('text-nexus-slate');
+
+            // Logic
+            const items = document.querySelectorAll('.case-card');
+            items.forEach(item => {
+                if (cat === 'all' || item.classList.contains(cat)) {
+                    item.style.display = 'block';
+                    setTimeout(() => item.style.opacity = '1', 50);
+                } else {
+                    item.style.opacity = '0';
+                    setTimeout(() => item.style.display = 'none', 300);
+                }
+            });
+        }
+
+        // 2. Animate Growth Bars on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Trigger bar animation
+                    if(entry.target.querySelector('.growth-bar')) {
+                        const bars = entry.target.querySelectorAll('.growth-bar');
+                        bars.forEach(bar => {
+                            bar.style.width = bar.getAttribute('data-width');
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

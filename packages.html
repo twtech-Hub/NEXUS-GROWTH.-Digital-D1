@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans | Nexus Growth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexus: {
+                            indigo: '#4f46e5',
+                            violet: '#8b5cf6',
+                            dark: '#0f172a',
+                            slate: '#64748b',
+                            frost: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        head: ['"Sora"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); }
+        .price-card { transition: all 0.3s ease; }
+        .price-card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.15); }
+        .toggle-checkbox:checked { right: 0; border-color: #4f46e5; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #4f46e5; }
+        input[type="range"] { accent-color: #4f46e5; }
+    </style>
+</head>
+<body class="bg-white text-nexus-dark font-body antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 py-6 px-6 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-nexus-indigo rounded-xl flex items-center justify-center text-white shadow-lg group-hover:rotate-12 transition">
+                    <i class="fa-solid fa-chart-line text-xl"></i>
+                </div>
+                <span class="font-head text-2xl font-extrabold tracking-tight">NEXUS<span class="text-nexus-indigo">GROWTH.</span></span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-10 text-sm font-semibold text-nexus-slate">
+                <li><a href="index.html" class="hover:text-nexus-indigo transition">Home</a></li>
+                <li><a href="services.html" class="hover:text-nexus-indigo transition">Services</a></li>
+                <li><a href="portfolio.html" class="hover:text-nexus-indigo transition">Work</a></li>
+                <li><a href="about.html" class="hover:text-nexus-indigo transition">Company</a></li>
+                <li><a href="packages.html" class="text-nexus-indigo border-b-2 border-nexus-indigo pb-1">Pricing</a></li>
+                <li><a href="blog.html" class="hover:text-nexus-indigo transition">Insights</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="bg-nexus-dark text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-nexus-indigo transition shadow-xl">Free Audit</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-44 pb-20 px-6 bg-nexus-frost border-b border-slate-100 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10 reveal active">
+            <span class="text-nexus-indigo text-[10px] font-bold uppercase tracking-[0.4em] mb-6 block">Transparent Investment</span>
+            <h1 class="font-head text-5xl md:text-7xl font-extrabold mb-8 text-nexus-dark">
+                Simple Pricing. <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-nexus-indigo to-nexus-violet">Serious Returns.</span>
+            </h1>
+            <p class="text-nexus-slate text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                No hidden agency fees. No surprise "setup costs." Choose a growth plan that fits your business stage in Bangladesh.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 bg-white flex justify-center">
+        <div class="flex items-center gap-4 reveal">
+            <span class="font-bold text-nexus-slate text-sm">Monthly</span>
+            <div class="relative inline-block w-14 h-8 align-middle select-none transition duration-200 ease-in">
+                <input type="checkbox" name="toggle" id="billingToggle" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer top-1 left-1 transition-all duration-300" onclick="togglePricing()"/>
+                <label for="billingToggle" class="toggle-label block overflow-hidden h-8 rounded-full bg-slate-200 cursor-pointer transition-colors duration-300"></label>
+            </div>
+            <span class="font-bold text-nexus-dark text-sm">Quarterly <span class="text-nexus-indigo text-[10px] uppercase tracking-wide bg-nexus-indigo/10 px-2 py-1 rounded-md ml-2">Save 10%</span></span>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-head text-3xl font-extrabold text-center mb-16 text-nexus-dark">Social Media Management</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="price-card p-10 rounded-[40px] border border-slate-100 bg-white hover:border-nexus-indigo relative group reveal">
+                    <h3 class="font-head text-2xl font-bold mb-2">Starter</h3>
+                    <p class="text-xs text-nexus-slate mb-6">For local F-commerce brands.</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-extrabold text-nexus-dark price-smm" data-monthly="20,000" data-quarterly="18,000">20,000</span>
+                        <span class="text-sm font-bold text-nexus-slate">৳ /mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-10 text-sm text-nexus-slate">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> 12 Creative Posts</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Facebook & Instagram</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Basic Ad Setup</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Monthly Report</li>
+                    </ul>
+                    <a href="contact.html" class="block w-full py-4 rounded-xl border border-nexus-indigo text-nexus-indigo font-bold text-center hover:bg-nexus-indigo hover:text-white transition">Choose Starter</a>
+                </div>
+
+                <div class="price-card p-10 rounded-[40px] border-2 border-nexus-indigo bg-nexus-frost relative reveal scale-105 shadow-xl z-10">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-nexus-indigo text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Most Popular</div>
+                    <h3 class="font-head text-2xl font-bold mb-2 text-nexus-indigo">Growth</h3>
+                    <p class="text-xs text-nexus-slate mb-6">For scaling SMEs & Startups.</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-extrabold text-nexus-dark price-smm" data-monthly="45,000" data-quarterly="40,500">45,000</span>
+                        <span class="text-sm font-bold text-nexus-slate">৳ /mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-10 text-sm text-nexus-dark font-medium">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> 20 Creative Posts + 4 Reels</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> FB, Insta, LinkedIn</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Advanced Ad Funnels</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Community Management</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Bi-Weekly Strategy Call</li>
+                    </ul>
+                    <a href="contact.html" class="block w-full py-4 rounded-xl bg-nexus-indigo text-white font-bold text-center hover:bg-nexus-dark transition shadow-lg">Choose Growth</a>
+                </div>
+
+                <div class="price-card p-10 rounded-[40px] border border-slate-100 bg-white hover:border-nexus-indigo relative group reveal">
+                    <h3 class="font-head text-2xl font-bold mb-2">Dominance</h3>
+                    <p class="text-xs text-nexus-slate mb-6">For established corporations.</p>
+                    <div class="mb-8">
+                        <span class="text-4xl font-extrabold text-nexus-dark price-smm" data-monthly="85,000" data-quarterly="76,500">85,000</span>
+                        <span class="text-sm font-bold text-nexus-slate">৳ /mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-10 text-sm text-nexus-slate">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Daily Content (Static + Video)</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Omni-channel Strategy</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Influencer Coordination</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-nexus-indigo"></i> Dedicated Acct. Manager</li>
+                    </ul>
+                    <a href="contact.html" class="block w-full py-4 rounded-xl border border-nexus-indigo text-nexus-indigo font-bold text-center hover:bg-nexus-indigo hover:text-white transition">Contact Sales</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-dark text-white">
+        <div class="max-w-5xl mx-auto bg-white/5 border border-white/10 rounded-[50px] p-12 md:p-16 reveal">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-nexus-indigo font-bold uppercase text-xs tracking-widest mb-4 block">Forecasting Tool</span>
+                    <h2 class="font-head text-3xl md:text-4xl font-extrabold mb-6">Estimate Your Impact.</h2>
+                    <p class="text-white/60 mb-10 leading-relaxed">Based on average CPM (Cost Per 1000 Impressions) in Dhaka for Fashion/Retail niche on Meta platforms.</p>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex justify-between mb-4">
+                                <label class="text-xs font-bold uppercase tracking-widest">Monthly Ad Spend</label>
+                                <span class="font-head font-bold text-xl text-nexus-indigo" id="budgetDisplay">৳ 50,000</span>
+                            </div>
+                            <input type="range" min="10000" max="500000" step="5000" value="50000" class="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer" id="budgetRange" oninput="calculateROI()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="p-6 bg-white/10 rounded-3xl border border-white/10 text-center">
+                        <i class="fa-solid fa-users text-2xl text-nexus-indigo mb-4"></i>
+                        <p class="text-xs text-white/50 uppercase font-bold tracking-widest mb-2">Est. Reach</p>
+                        <h4 class="font-head text-3xl font-bold" id="reachDisplay">120k+</h4>
+                    </div>
+                    <div class="p-6 bg-white/10 rounded-3xl border border-white/10 text-center">
+                        <i class="fa-solid fa-bullseye text-2xl text-nexus-violet mb-4"></i>
+                        <p class="text-xs text-white/50 uppercase font-bold tracking-widest mb-2">Est. Clicks</p>
+                        <h4 class="font-head text-3xl font-bold" id="clicksDisplay">2,500</h4>
+                    </div>
+                    <div class="col-span-2 p-6 bg-nexus-indigo rounded-3xl text-center">
+                        <p class="text-xs text-white/70 uppercase font-bold tracking-widest mb-2">Potential Revenue (ROAS 3.5)</p>
+                        <h4 class="font-head text-4xl font-extrabold" id="revenueDisplay">৳ 1,75,000</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-frost">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-head text-3xl font-extrabold text-center mb-16 text-nexus-dark">Website Development</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-10 rounded-[40px] shadow-sm hover:shadow-xl transition group reveal">
+                    <div class="w-14 h-14 bg-nexus-frost rounded-full flex items-center justify-center text-2xl mb-6">📄</div>
+                    <h4 class="font-head text-xl font-bold mb-2">Landing Page</h4>
+                    <p class="text-nexus-slate text-sm mb-6">High-conversion single page site.</p>
+                    <p class="text-3xl font-bold text-nexus-dark mb-6">৳ 25,000 <span class="text-xs font-normal text-nexus-slate">one-time</span></p>
+                    <ul class="text-sm text-nexus-slate space-y-3 mb-8">
+                        <li>• 5-Section Design</li>
+                        <li>• Copywriting Included</li>
+                        <li>• Mobile Responsive</li>
+                        <li>• 1 Week Delivery</li>
+                    </ul>
+                    <a href="contact.html" class="text-nexus-indigo font-bold text-sm hover:underline">Get Started -></a>
+                </div>
+                <div class="bg-white p-10 rounded-[40px] shadow-sm hover:shadow-xl transition group reveal">
+                    <div class="w-14 h-14 bg-nexus-frost rounded-full flex items-center justify-center text-2xl mb-6">🛍️</div>
+                    <h4 class="font-head text-xl font-bold mb-2">E-Commerce</h4>
+                    <p class="text-nexus-slate text-sm mb-6">Complete Shopify/WooCommerce store.</p>
+                    <p class="text-3xl font-bold text-nexus-dark mb-6">৳ 60,000 <span class="text-xs font-normal text-nexus-slate">starts from</span></p>
+                    <ul class="text-sm text-nexus-slate space-y-3 mb-8">
+                        <li>• Up to 50 Products</li>
+                        <li>• bKash/Nagad Integration</li>
+                        <li>• Inventory System</li>
+                        <li>• 3 Weeks Delivery</li>
+                    </ul>
+                    <a href="contact.html" class="text-nexus-indigo font-bold text-sm hover:underline">Get Started -></a>
+                </div>
+                <div class="bg-white p-10 rounded-[40px] shadow-sm hover:shadow-xl transition group reveal">
+                    <div class="w-14 h-14 bg-nexus-frost rounded-full flex items-center justify-center text-2xl mb-6">🏢</div>
+                    <h4 class="font-head text-xl font-bold mb-2">Corporate</h4>
+                    <p class="text-nexus-slate text-sm mb-6">Multi-page business website.</p>
+                    <p class="text-3xl font-bold text-nexus-dark mb-6">৳ 45,000 <span class="text-xs font-normal text-nexus-slate">one-time</span></p>
+                    <ul class="text-sm text-nexus-slate space-y-3 mb-8">
+                        <li>• 8-10 Unique Pages</li>
+                        <li>• CMS for Blog</li>
+                        <li>• Advanced SEO Setup</li>
+                        <li>• 2 Weeks Delivery</li>
+                    </ul>
+                    <a href="contact.html" class="text-nexus-indigo font-bold text-sm hover:underline">Get Started -></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-5xl mx-auto overflow-x-auto reveal">
+            <h2 class="font-head text-3xl font-extrabold text-center mb-16">Feature Breakdown</h2>
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b-2 border-nexus-dark">
+                        <th class="py-6 px-4 font-head font-bold text-lg">Features</th>
+                        <th class="py-6 px-4 font-head font-bold text-center text-nexus-slate">Starter</th>
+                        <th class="py-6 px-4 font-head font-bold text-center text-nexus-indigo text-xl">Growth</th>
+                        <th class="py-6 px-4 font-head font-bold text-center text-nexus-dark">Dominance</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm text-nexus-slate">
+                    <tr class="border-b border-slate-100">
+                        <td class="py-4 px-4 font-bold text-nexus-dark">Platforms Managed</td>
+                        <td class="py-4 px-4 text-center">2</td>
+                        <td class="py-4 px-4 text-center bg-nexus-frost font-bold text-nexus-indigo">3</td>
+                        <td class="py-4 px-4 text-center">All</td>
+                    </tr>
+                    <tr class="border-b border-slate-100">
+                        <td class="py-4 px-4 font-bold text-nexus-dark">Ad Budget Management</td>
+                        <td class="py-4 px-4 text-center">Up to $500</td>
+                        <td class="py-4 px-4 text-center bg-nexus-frost font-bold text-nexus-indigo">Up to $2,000</td>
+                        <td class="py-4 px-4 text-center">Unlimited</td>
+                    </tr>
+                    <tr class="border-b border-slate-100">
+                        <td class="py-4 px-4 font-bold text-nexus-dark">Video Editing (Reels)</td>
+                        <td class="py-4 px-4 text-center text-slate-300"><i class="fa-solid fa-xmark"></i></td>
+                        <td class="py-4 px-4 text-center bg-nexus-frost font-bold text-nexus-indigo">4/mo</td>
+                        <td class="py-4 px-4 text-center">10/mo</td>
+                    </tr>
+                    <tr class="border-b border-slate-100">
+                        <td class="py-4 px-4 font-bold text-nexus-dark">Reporting</td>
+                        <td class="py-4 px-4 text-center">Monthly PDF</td>
+                        <td class="py-4 px-4 text-center bg-nexus-frost font-bold text-nexus-indigo">Bi-Weekly Call</td>
+                        <td class="py-4 px-4 text-center">Live Dashboard</td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-4 font-bold text-nexus-dark">On-Site Photoshoot</td>
+                        <td class="py-4 px-4 text-center text-slate-300"><i class="fa-solid fa-xmark"></i></td>
+                        <td class="py-4 px-4 text-center bg-nexus-frost font-bold text-nexus-indigo">Quarterly</td>
+                        <td class="py-4 px-4 text-center">Monthly</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-frost border-y border-slate-100">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-head text-3xl font-extrabold text-center mb-12">Just Need a Specific Service?</h2>
+            <div class="flex flex-wrap justify-center gap-6">
+                <div class="bg-white px-8 py-4 rounded-full border border-slate-200 shadow-sm flex items-center gap-4 hover:border-nexus-indigo transition">
+                    <span class="font-bold text-nexus-dark">Logo Design</span>
+                    <span class="text-xs font-bold text-nexus-indigo bg-nexus-indigo/10 px-2 py-1 rounded">৳ 5,000</span>
+                </div>
+                <div class="bg-white px-8 py-4 rounded-full border border-slate-200 shadow-sm flex items-center gap-4 hover:border-nexus-indigo transition">
+                    <span class="font-bold text-nexus-dark">SEO Article (1000w)</span>
+                    <span class="text-xs font-bold text-nexus-indigo bg-nexus-indigo/10 px-2 py-1 rounded">৳ 2,500</span>
+                </div>
+                <div class="bg-white px-8 py-4 rounded-full border border-slate-200 shadow-sm flex items-center gap-4 hover:border-nexus-indigo transition">
+                    <span class="font-bold text-nexus-dark">Google Map Setup</span>
+                    <span class="text-xs font-bold text-nexus-indigo bg-nexus-indigo/10 px-2 py-1 rounded">৳ 3,000</span>
+                </div>
+                <div class="bg-white px-8 py-4 rounded-full border border-slate-200 shadow-sm flex items-center gap-4 hover:border-nexus-indigo transition">
+                    <span class="font-bold text-nexus-dark">Email Template</span>
+                    <span class="text-xs font-bold text-nexus-indigo bg-nexus-indigo/10 px-2 py-1 rounded">৳ 4,000</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <i class="fa-solid fa-building-user text-5xl text-nexus-slate mb-6"></i>
+            <h3 class="font-head text-3xl font-bold mb-4">Need a Custom Enterprise Solution?</h3>
+            <p class="text-nexus-slate mb-8 max-w-xl mx-auto">For large conglomerates requiring full-service dedicated teams, 24/7 support, and crisis management.</p>
+            <a href="contact.html" class="text-nexus-indigo font-bold border-b-2 border-nexus-indigo pb-1 uppercase tracking-widest hover:text-nexus-dark hover:border-nexus-dark transition">Contact Enterprise Sales</a>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nexus-frost">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="font-head text-4xl font-extrabold text-center mb-16">Pricing FAQ</h2>
+            <div class="space-y-4">
+                <details class="group bg-white p-8 rounded-3xl border border-slate-100 cursor-pointer shadow-sm">
+                    <summary class="flex justify-between items-center font-bold">Does the monthly fee include Ad Spend? <i class="fa-solid fa-plus transition group-open:rotate-45"></i></summary>
+                    <p class="text-sm text-nexus-slate mt-6 leading-relaxed">No. The monthly fee covers our service (strategy, creative, management). You pay the ad platforms (Facebook/Google) directly using your card, or we can facilitate payment for a surcharge.</p>
+                </details>
+                <details class="group bg-white p-8 rounded-3xl border border-slate-100 cursor-pointer shadow-sm">
+                    <summary class="flex justify-between items-center font-bold">Are there long-term contracts? <i class="fa-solid fa-plus transition group-open:rotate-45"></i></summary>
+                    <p class="text-sm text-nexus-slate mt-6 leading-relaxed">Our standard contracts are month-to-month. You can cancel anytime with 15 days' notice. However, quarterly plans offer a 10% discount.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 bg-white">
+        <div class="max-w-5xl mx-auto bg-nexus-indigo rounded-[50px] p-12 text-center text-white shadow-2xl relative overflow-hidden reveal">
+            <div class="relative z-10">
+                <h2 class="font-head text-4xl font-extrabold mb-6">Not sure which plan fits?</h2>
+                <p class="text-white/60 mb-10">Let's analyze your current business stage and pick the right growth engine.</p>
+                <a href="contact.html" class="inline-block bg-white text-nexus-indigo px-10 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:scale-105 transition shadow-lg">Schedule Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white pt-32 pb-12 px-6 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-24">
+            <div class="col-span-1 md:col-span-1">
+                <a href="#" class="flex items-center gap-2 mb-8">
+                    <div class="w-8 h-8 bg-nexus-indigo rounded-lg flex items-center justify-center text-white text-xs"><i class="fa-solid fa-chart-line"></i></div>
+                    <span class="font-head text-xl font-bold tracking-tight">NEXUS GROWTH.</span>
+                </a>
+                <p class="text-nexus-slate text-sm leading-relaxed mb-8">The performance-first digital agency based in Dhaka, serving the globe.</p>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest mb-8">Services</h5>
+                <ul class="space-y-4 text-nexus-slate text-sm">
+                    <li><a href="social-media.html">Social Media Marketing</a></li>
+                    <li><a href="seo-performance.html">SEO & Performance</a></li>
+                    <li><a href="services.html">Content Creation</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest mb-8">Company</h5>
+                <ul class="space-y-4 text-nexus-slate text-sm">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="portfolio.html">Success Work</a></li>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-sm uppercase tracking-widest mb-8">Office</h5>
+                <p class="text-nexus-slate text-sm leading-loose">Level 4, Quantum Plaza, <br> Dhanmondi 27, Dhaka 1205.</p>
+                <p class="text-nexus-indigo font-bold mt-4">+880 123 456 7890</p>
+            </div>
+        </div>
+        <div class="text-center text-[10px] uppercase tracking-widest text-nexus-slate opacity-40">
+            © 2026 Nexus Growth Ltd. | Engineered for Performance.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Pricing Toggle Logic
+        let isQuarterly = false;
+        function togglePricing() {
+            isQuarterly = !isQuarterly;
+            const prices = document.querySelectorAll('.price-smm');
+            
+            prices.forEach(price => {
+                const val = isQuarterly ? price.getAttribute('data-quarterly') : price.getAttribute('data-monthly');
+                // Simple fade effect
+                price.style.opacity = 0;
+                setTimeout(() => {
+                    price.innerText = val;
+                    price.style.opacity = 1;
+                }, 200);
+            });
+        }
+
+        // 2. ROI Calculator Logic
+        function calculateROI() {
+            const budget = document.getElementById('budgetRange').value;
+            
+            // Assumptions for Dhaka Market (Fashion/Retail)
+            const cpm = 80; // Cost per 1000 impressions in BDT
+            const ctr = 0.02; // 2% Click Through Rate
+            const roas = 3.5; // Return on Ad Spend
+
+            const reach = Math.floor((budget / cpm) * 1000);
+            const clicks = Math.floor(reach * ctr);
+            const revenue = Math.floor(budget * roas);
+
+            // Formatting
+            document.getElementById('budgetDisplay').innerText = '৳ ' + Number(budget).toLocaleString();
+            document.getElementById('reachDisplay').innerText = (reach / 1000).toFixed(1) + 'k+';
+            document.getElementById('clicksDisplay').innerText = clicks.toLocaleString();
+            document.getElementById('revenueDisplay').innerText = '৳ ' + revenue.toLocaleString();
+        }
+        
+        // Init calc
+        calculateROI();
+
+        // 3. Scroll Reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    </script>
+
+</body>
+</html>
